@@ -61,3 +61,13 @@ Todos os scripts usam por padrão os quatro municípios da ilha (`--municipio 21
 - A orla usa pixels de 30 m: taxas abaixo de 0,5 m/ano contam como estáveis. O bairro de cada transecto é o mais próximo, o que é grosseiro em ilhas e pontais.
 - Turbidez é estimativa de satélite (sem calibração local em campo); a maré e o vento mudam o valor de um dia para o outro.
 - Perda de manguezal é indício a apurar, não prova de ilegalidade.
+
+## Publicação
+
+O site está no GitHub Pages, servido do ramo `gh-pages`, que contém só a pasta `web/`. Depois de regerar os dados e fazer commit em `main`:
+
+```powershell
+git push origin main
+git push origin (git subtree split --prefix web main):refs/heads/gh-pages --force
+```
+
