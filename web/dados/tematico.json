@@ -1,0 +1,1027 @@
+{
+ "anos": [
+  1986,
+  1991,
+  1996,
+  2001,
+  2006,
+  2011,
+  2016,
+  2021,
+  2025
+ ],
+ "serie_manguezal": [
+  {
+   "ano": 1986,
+   "ha": 15925,
+   "sem_dado_pct": 0.71
+  },
+  {
+   "ano": 1991,
+   "ha": 16829,
+   "sem_dado_pct": 0.54
+  },
+  {
+   "ano": 1996,
+   "ha": 16563,
+   "sem_dado_pct": 0.63
+  },
+  {
+   "ano": 2001,
+   "ha": 14978,
+   "sem_dado_pct": 0.19
+  },
+  {
+   "ano": 2006,
+   "ha": 16406,
+   "sem_dado_pct": 0.01
+  },
+  {
+   "ano": 2011,
+   "ha": 16761,
+   "sem_dado_pct": 2.62
+  },
+  {
+   "ano": 2016,
+   "ha": 16838,
+   "sem_dado_pct": 0.19
+  },
+  {
+   "ano": 2021,
+   "ha": 17333,
+   "sem_dado_pct": 1.7
+  },
+  {
+   "ano": 2025,
+   "ha": 17014,
+   "sem_dado_pct": 0.12
+  }
+ ],
+ "perdas_por_epoca": [
+  {
+   "de": 1986,
+   "ate": 1991,
+   "ha": 0
+  },
+  {
+   "de": 1991,
+   "ate": 1996,
+   "ha": 169
+  },
+  {
+   "de": 1996,
+   "ate": 2001,
+   "ha": 282
+  },
+  {
+   "de": 2001,
+   "ate": 2006,
+   "ha": 121
+  },
+  {
+   "de": 2006,
+   "ate": 2011,
+   "ha": 172
+  },
+  {
+   "de": 2011,
+   "ate": 2016,
+   "ha": 505
+  },
+  {
+   "de": 2016,
+   "ate": 2021,
+   "ha": 250
+  },
+  {
+   "de": 2021,
+   "ate": 2025,
+   "ha": 0
+  }
+ ],
+ "perda_total_ha": 1499,
+ "ganho_total_ha": 1458,
+ "lst_mediana_cidade": 35.3,
+ "calibracao": {
+  "t_ndvi": 0.5,
+  "t_mndwi": -0.42,
+  "t_alt": 30,
+  "t_dist": 1500,
+  "precisao": 0.865,
+  "revocacao": 0.924,
+  "f1": 0.894,
+  "referencia": "dados\\proc\\base\\worldcover_2021.tif",
+  "composicao": "dados\\proc\\landsat_2021"
+ },
+ "por_municipio": {
+  "Paço do Lumiar": {
+   "mangue_inicio_ha": 1908,
+   "mangue_fim_ha": 1874,
+   "perda_ha": 129,
+   "ganho_ha": 95
+  },
+  "Raposa": {
+   "mangue_inicio_ha": 2462,
+   "mangue_fim_ha": 3238,
+   "perda_ha": 131,
+   "ganho_ha": 420
+  },
+  "São José de Ribamar": {
+   "mangue_inicio_ha": 2552,
+   "mangue_fim_ha": 2922,
+   "perda_ha": 184,
+   "ganho_ha": 300
+  },
+  "São Luís": {
+   "mangue_inicio_ha": 9003,
+   "mangue_fim_ha": 8979,
+   "perda_ha": 1056,
+   "ganho_ha": 644
+  }
+ },
+ "normalizacao": {
+  "referencia": 2021,
+  "por_epoca": {
+   "1986": {
+    "ndvi": {
+     "ganho": 1.2431,
+     "desvio": -0.1308,
+     "n_pif": 710343
+    },
+    "mndwi": {
+     "ganho": 0.918,
+     "desvio": -0.0733,
+     "n_pif": 710343
+    }
+   },
+   "1991": {
+    "ndvi": {
+     "ganho": 1.3483,
+     "desvio": -0.1552,
+     "n_pif": 711536
+    },
+    "mndwi": {
+     "ganho": 0.9278,
+     "desvio": -0.0903,
+     "n_pif": 711536
+    }
+   },
+   "1996": {
+    "ndvi": {
+     "ganho": 1.2436,
+     "desvio": -0.1308,
+     "n_pif": 710639
+    },
+    "mndwi": {
+     "ganho": 0.9114,
+     "desvio": -0.0587,
+     "n_pif": 710639
+    }
+   },
+   "2001": {
+    "ndvi": {
+     "ganho": 0.6508,
+     "desvio": 0.1509,
+     "n_pif": 711686
+    },
+    "mndwi": {
+     "ganho": 0.9408,
+     "desvio": -0.0694,
+     "n_pif": 711686
+    }
+   },
+   "2006": {
+    "ndvi": {
+     "ganho": 1.2142,
+     "desvio": -0.1132,
+     "n_pif": 712394
+    },
+    "mndwi": {
+     "ganho": 0.9008,
+     "desvio": -0.0537,
+     "n_pif": 712394
+    }
+   },
+   "2011": {
+    "ndvi": {
+     "ganho": 1.1956,
+     "desvio": -0.0961,
+     "n_pif": 701099
+    },
+    "mndwi": {
+     "ganho": 0.9164,
+     "desvio": -0.0584,
+     "n_pif": 701099
+    }
+   },
+   "2016": {
+    "ndvi": {
+     "ganho": 1.0474,
+     "desvio": -0.0262,
+     "n_pif": 711927
+    },
+    "mndwi": {
+     "ganho": 0.9811,
+     "desvio": 0.0074,
+     "n_pif": 711927
+    }
+   },
+   "2025": {
+    "ndvi": {
+     "ganho": 0.934,
+     "desvio": 0.0402,
+     "n_pif": 711057
+    },
+    "mndwi": {
+     "ganho": 0.9088,
+     "desvio": -0.0284,
+     "n_pif": 711057
+    }
+   }
+  }
+ },
+ "camadas": {
+  "manguezal_mudanca": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda": [
+    [
+     "#1f7a6d",
+     "Manguezal mantido"
+    ],
+    [
+     "#78be50",
+     "Ganho"
+    ],
+    [
+     "#d64541",
+     "Perda desde 1986"
+    ]
+   ]
+  },
+  "manguezal_1986": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda": [
+    [
+     "#1f7a6d",
+     "Manguezal em 1986"
+    ]
+   ]
+  },
+  "manguezal_2025": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda": [
+    [
+     "#1f7a6d",
+     "Manguezal em 2025"
+    ]
+   ]
+  },
+  "calor": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda_continua": {
+    "min": 31.4,
+    "max": 42.3,
+    "unidade": "°C",
+    "cores": [
+     "#313695",
+     "#4575b4",
+     "#74add1",
+     "#abd9e9",
+     "#fee090",
+     "#fdae61",
+     "#f46d43",
+     "#d73027",
+     "#a50026"
+    ]
+   }
+  },
+  "verde": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda_continua": {
+    "min": 0.1,
+    "max": 0.85,
+    "unidade": "NDVI",
+    "cores": [
+     "#f7f4e9",
+     "#d9f0a3",
+     "#addd8e",
+     "#78c679",
+     "#31a354",
+     "#006837"
+    ]
+   }
+  },
+  "urbano": {
+   "bounds": [
+    [
+     -2.812823,
+     -44.427329
+    ],
+    [
+     -2.389565,
+     -44.008671
+    ]
+   ],
+   "legenda": [
+    [
+     "#787878",
+     "Até 1986"
+    ],
+    [
+     "#ffeda0",
+     "1987–1991"
+    ],
+    [
+     "#fed976",
+     "1992–1996"
+    ],
+    [
+     "#feb24c",
+     "1997–2001"
+    ],
+    [
+     "#fd8d3c",
+     "2002–2006"
+    ],
+    [
+     "#fc4e2a",
+     "2007–2011"
+    ],
+    [
+     "#e31a1c",
+     "2012–2016"
+    ],
+    [
+     "#bd0026",
+     "2017–2021"
+    ],
+    [
+     "#800026",
+     "2022–2025"
+    ]
+   ]
+  },
+  "turbidez_chuvosa": {
+   "bounds": [
+    [
+     -2.950229,
+     -44.620291
+    ],
+    [
+     -2.249984,
+     -43.87892
+    ]
+   ],
+   "legenda_continua": {
+    "min": 5,
+    "max": 1000,
+    "unidade": "FNU",
+    "log": true,
+    "cores": [
+     "#ffffcc",
+     "#d9f0a3",
+     "#addd8e",
+     "#fee08b",
+     "#fdae61",
+     "#f46d43",
+     "#d73027",
+     "#a50026",
+     "#67000d"
+    ]
+   }
+  },
+  "turbidez_seca": {
+   "bounds": [
+    [
+     -2.950229,
+     -44.620291
+    ],
+    [
+     -2.249984,
+     -43.87892
+    ]
+   ],
+   "legenda_continua": {
+    "min": 5,
+    "max": 1000,
+    "unidade": "FNU",
+    "log": true,
+    "cores": [
+     "#ffffcc",
+     "#d9f0a3",
+     "#addd8e",
+     "#fee08b",
+     "#fdae61",
+     "#f46d43",
+     "#d73027",
+     "#a50026",
+     "#67000d"
+    ]
+   }
+  },
+  "pluma": {
+   "bounds": [
+    [
+     -2.950229,
+     -44.620291
+    ],
+    [
+     -2.249984,
+     -43.87892
+    ]
+   ],
+   "legenda_continua": {
+    "min": 0,
+    "max": 100,
+    "unidade": "% das datas acima de 100 FNU",
+    "cores": [
+     "#eff3ff",
+     "#c6dbef",
+     "#9ecae1",
+     "#6baed6",
+     "#4292c6",
+     "#2171b5",
+     "#084594"
+    ]
+   }
+  }
+ },
+ "urbano": {
+  "anos": [
+   1986,
+   1991,
+   1996,
+   2001,
+   2006,
+   2011,
+   2016,
+   2021,
+   2025
+  ],
+  "serie": [
+   {
+    "ano": 1986,
+    "ha": 6337
+   },
+   {
+    "ano": 1991,
+    "ha": 7813
+   },
+   {
+    "ano": 1996,
+    "ha": 8784
+   },
+   {
+    "ano": 2001,
+    "ha": 9826
+   },
+   {
+    "ano": 2006,
+    "ha": 10557
+   },
+   {
+    "ano": 2011,
+    "ha": 11545
+   },
+   {
+    "ano": 2016,
+    "ha": 12850
+   },
+   {
+    "ano": 2021,
+    "ha": 13429
+   },
+   {
+    "ano": 2025,
+    "ha": 14974
+   }
+  ],
+  "sobre": {
+   "manguezal": 105,
+   "vegetacao": 6546,
+   "outros": 1986
+  },
+  "por_municipio": {
+   "Paço do Lumiar": {
+    "ha_inicio": 249,
+    "ha_fim": 1229,
+    "sobre_manguezal_ha": 2
+   },
+   "Raposa": {
+    "ha_inicio": 99,
+    "ha_fim": 383,
+    "sobre_manguezal_ha": 19
+   },
+   "São José de Ribamar": {
+    "ha_inicio": 336,
+    "ha_fim": 2005,
+    "sobre_manguezal_ha": 16
+   },
+   "São Luís": {
+    "ha_inicio": 5653,
+    "ha_fim": 11357,
+    "sobre_manguezal_ha": 69
+   }
+  },
+  "calibracao": {
+   "t_ndvi": 0.425,
+   "t_mndwi": -0.26,
+   "t_lst": -2.0,
+   "precisao": 0.745,
+   "revocacao": 0.841,
+   "f1": 0.79,
+   "referencia": "ESA WorldCover 2021, classe 50; composição Landsat 2021"
+  },
+  "persistencia": 0.75
+ },
+ "orla": {
+  "aberta": {
+   "km": 131.5,
+   "taxa_mediana": 0.23,
+   "km_erosao": 23.7,
+   "km_erosao_forte": 7.1,
+   "km_acrescimo": 45.7
+  },
+  "mangue": {
+   "km": 300.8,
+   "taxa_mediana": 0.32,
+   "km_erosao": 53.6,
+   "km_erosao_forte": 19.7,
+   "km_acrescimo": 114.6
+  },
+  "por_municipio": {
+   "Paço do Lumiar": {
+    "km": 3.8,
+    "taxa_mediana": 0.25,
+    "km_erosao": 0.4,
+    "km_erosao_forte": 0.1,
+    "km_acrescimo": 0.9
+   },
+   "Raposa": {
+    "km": 25.6,
+    "taxa_mediana": 0.48,
+    "km_erosao": 8.8,
+    "km_erosao_forte": 5.0,
+    "km_acrescimo": 12.8
+   },
+   "São José de Ribamar": {
+    "km": 34.8,
+    "taxa_mediana": 0.3,
+    "km_erosao": 2.3,
+    "km_erosao_forte": 0.1,
+    "km_acrescimo": 11.8
+   },
+   "São Luís": {
+    "km": 67.3,
+    "taxa_mediana": 0.13,
+    "km_erosao": 12.2,
+    "km_erosao_forte": 1.9,
+    "km_acrescimo": 20.2
+   }
+  },
+  "bairros_erosao": [
+   {
+    "bairro": "Juçara (Raposa)",
+    "municipio": "Raposa",
+    "km": 6.3,
+    "taxa": -2.21
+   },
+   {
+    "bairro": "Itaqui",
+    "municipio": "São Luís",
+    "km": 4.1,
+    "taxa": -0.95
+   },
+   {
+    "bairro": "Tauá-Mirim",
+    "municipio": "São Luís",
+    "km": 3.5,
+    "taxa": -0.79
+   },
+   {
+    "bairro": "Cumbique (Raposa)",
+    "municipio": "Raposa",
+    "km": 2.1,
+    "taxa": -2.7
+   },
+   {
+    "bairro": "Ponta D'Areia",
+    "municipio": "São Luís",
+    "km": 1.1,
+    "taxa": -1.18
+   },
+   {
+    "bairro": "Araçagi (São José de Ribamar)",
+    "municipio": "São José de Ribamar",
+    "km": 1.0,
+    "taxa": -0.92
+   },
+   {
+    "bairro": "Panaquatira (São José de Ribamar)",
+    "municipio": "São José de Ribamar",
+    "km": 0.8,
+    "taxa": -0.65
+   },
+   {
+    "bairro": "Cajueiro",
+    "municipio": "São Luís",
+    "km": 0.8,
+    "taxa": -0.78
+   },
+   {
+    "bairro": "Bonfim",
+    "municipio": "São Luís",
+    "km": 0.6,
+    "taxa": -0.96
+   },
+   {
+    "bairro": "Centro",
+    "municipio": "São Luís",
+    "km": 0.3,
+    "taxa": -0.63
+   }
+  ],
+  "epocas": [
+   {
+    "pasta": "1986",
+    "ano": 1986.5,
+    "cenas": 37
+   },
+   {
+    "pasta": "1996",
+    "ano": 1996.0,
+    "cenas": 39
+   },
+   {
+    "pasta": "2006",
+    "ano": 2006.0,
+    "cenas": 40
+   },
+   {
+    "pasta": "2016",
+    "ano": 2015.5,
+    "cenas": 40
+   },
+   {
+    "pasta": "2025",
+    "ano": 2024.0,
+    "cenas": 40
+   }
+  ],
+  "passo_m": 100,
+  "estavel": 0.5
+ },
+ "turbidez": {
+  "periodo": [
+   "2020-01-05",
+   "2025-12-29"
+  ],
+  "datas": 368,
+  "estacoes": {
+   "chuvosa": {
+    "datas": 152,
+    "mediana_fnu": 79.0,
+    "area_km2_acima_100": 1341.3
+   },
+   "seca": {
+    "datas": 216,
+    "mediana_fnu": 142.4,
+    "area_km2_acima_100": 2310.4
+   }
+  },
+  "zonas": {
+   "porto": {
+    "nome": "Baía de São Marcos — canal do Itaqui",
+    "caixa": [
+     -44.43,
+     -2.62,
+     -44.37,
+     -2.54
+    ]
+   },
+   "sao_marcos": {
+    "nome": "Baía de São Marcos — entre a ilha e Alcântara",
+    "caixa": [
+     -44.42,
+     -2.48,
+     -44.33,
+     -2.42
+    ]
+   },
+   "orla_norte": {
+    "nome": "Mar em frente à orla norte (Ponta d'Areia ao Araçagi)",
+    "caixa": [
+     -44.28,
+     -2.46,
+     -44.14,
+     -2.42
+    ]
+   },
+   "sao_jose": {
+    "nome": "Baía de São José",
+    "caixa": [
+     -44.07,
+     -2.65,
+     -43.97,
+     -2.55
+    ]
+   }
+  },
+  "mensal": {
+   "porto": [
+    {
+     "mes": 1,
+     "fnu": 253.9,
+     "n": 11
+    },
+    {
+     "mes": 2,
+     "fnu": 289.7,
+     "n": 7
+    },
+    {
+     "mes": 3,
+     "fnu": 241.6,
+     "n": 6
+    },
+    {
+     "mes": 4,
+     "fnu": 249.8,
+     "n": 10
+    },
+    {
+     "mes": 5,
+     "fnu": 182.4,
+     "n": 16
+    },
+    {
+     "mes": 6,
+     "fnu": 126.5,
+     "n": 21
+    },
+    {
+     "mes": 7,
+     "fnu": 162.2,
+     "n": 26
+    },
+    {
+     "mes": 8,
+     "fnu": 208.6,
+     "n": 27
+    },
+    {
+     "mes": 9,
+     "fnu": 363.3,
+     "n": 19
+    },
+    {
+     "mes": 10,
+     "fnu": 454.7,
+     "n": 16
+    },
+    {
+     "mes": 11,
+     "fnu": 340.6,
+     "n": 15
+    },
+    {
+     "mes": 12,
+     "fnu": 297.5,
+     "n": 11
+    }
+   ],
+   "sao_marcos": [
+    {
+     "mes": 1,
+     "fnu": 166.3,
+     "n": 14
+    },
+    {
+     "mes": 2,
+     "fnu": 240.3,
+     "n": 12
+    },
+    {
+     "mes": 3,
+     "fnu": 200.4,
+     "n": 10
+    },
+    {
+     "mes": 4,
+     "fnu": 187.9,
+     "n": 14
+    },
+    {
+     "mes": 5,
+     "fnu": 151.2,
+     "n": 18
+    },
+    {
+     "mes": 6,
+     "fnu": 92.5,
+     "n": 22
+    },
+    {
+     "mes": 7,
+     "fnu": 115.7,
+     "n": 28
+    },
+    {
+     "mes": 8,
+     "fnu": 189.2,
+     "n": 29
+    },
+    {
+     "mes": 9,
+     "fnu": 308.8,
+     "n": 27
+    },
+    {
+     "mes": 10,
+     "fnu": 323.7,
+     "n": 23
+    },
+    {
+     "mes": 11,
+     "fnu": 240.9,
+     "n": 19
+    },
+    {
+     "mes": 12,
+     "fnu": 186.0,
+     "n": 12
+    }
+   ],
+   "orla_norte": [
+    {
+     "mes": 1,
+     "fnu": 131.2,
+     "n": 16
+    },
+    {
+     "mes": 2,
+     "fnu": 140.8,
+     "n": 12
+    },
+    {
+     "mes": 3,
+     "fnu": 93.2,
+     "n": 8
+    },
+    {
+     "mes": 4,
+     "fnu": 131.4,
+     "n": 13
+    },
+    {
+     "mes": 5,
+     "fnu": 68.0,
+     "n": 18
+    },
+    {
+     "mes": 6,
+     "fnu": 14.6,
+     "n": 23
+    },
+    {
+     "mes": 7,
+     "fnu": 59.5,
+     "n": 29
+    },
+    {
+     "mes": 8,
+     "fnu": 173.9,
+     "n": 28
+    },
+    {
+     "mes": 9,
+     "fnu": 252.1,
+     "n": 27
+    },
+    {
+     "mes": 10,
+     "fnu": 249.1,
+     "n": 21
+    },
+    {
+     "mes": 11,
+     "fnu": 166.2,
+     "n": 17
+    },
+    {
+     "mes": 12,
+     "fnu": 151.5,
+     "n": 11
+    }
+   ],
+   "sao_jose": [
+    {
+     "mes": 1,
+     "fnu": 107.1,
+     "n": 16
+    },
+    {
+     "mes": 2,
+     "fnu": 114.4,
+     "n": 11
+    },
+    {
+     "mes": 3,
+     "fnu": 99.7,
+     "n": 12
+    },
+    {
+     "mes": 4,
+     "fnu": 84.6,
+     "n": 14
+    },
+    {
+     "mes": 5,
+     "fnu": 23.4,
+     "n": 21
+    },
+    {
+     "mes": 6,
+     "fnu": 12.0,
+     "n": 25
+    },
+    {
+     "mes": 7,
+     "fnu": 15.4,
+     "n": 34
+    },
+    {
+     "mes": 8,
+     "fnu": 160.8,
+     "n": 31
+    },
+    {
+     "mes": 9,
+     "fnu": 277.7,
+     "n": 27
+    },
+    {
+     "mes": 10,
+     "fnu": 242.1,
+     "n": 29
+    },
+    {
+     "mes": 11,
+     "fnu": 177.6,
+     "n": 22
+    },
+    {
+     "mes": 12,
+     "fnu": 131.7,
+     "n": 14
+    }
+   ]
+  },
+  "min_obs": 20
+ }
+}
