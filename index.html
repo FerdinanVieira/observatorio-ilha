@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatório da Ilha de Upaon-Açu — o território visto por satélite</title>
+<meta name="description" content="Manguezais, calor urbano, verde, crescimento urbano, orla e turbidez das baías da Ilha de Upaon-Açu (São Luís, São José de Ribamar, Paço do Lumiar e Raposa, MA) a partir de imagens de satélite abertas e do Censo 2022.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="ponto" aria-hidden="true"></span>
+    <div>
+      <h1>Observatório da Ilha</h1>
+      <p>São Luís · São José de Ribamar · Paço do Lumiar · Raposa — vistos por satélite</p>
+    </div>
+  </div>
+  <nav class="abas" role="tablist" aria-label="Temas">
+    <button role="tab" data-tema="manguezal" aria-selected="true">Manguezais</button>
+    <button role="tab" data-tema="calor" aria-selected="false">Calor e verde</button>
+    <button role="tab" data-tema="urbano" aria-selected="false">Crescimento urbano</button>
+    <button role="tab" data-tema="orla" aria-selected="false">Orla</button>
+    <button role="tab" data-tema="baias" aria-selected="false">Baías</button>
+  </nav>
+</header>
+
+<main class="corpo">
+  <aside class="painel" aria-label="Painel do tema">
+    <label class="campo">
+      <span>Ir para o bairro</span>
+      <input id="busca" list="lista-bairros" placeholder="Digite o nome do bairro" autocomplete="off">
+      <datalist id="lista-bairros"></datalist>
+    </label>
+
+    <!-- MANGUEZAIS -->
+    <section class="tema" data-tema="manguezal">
+      <div class="destaque">
+        <span class="numero" id="m-perda">—</span>
+        <span class="rotulo" id="m-perda-rotulo">hectares de manguezal perdidos</span>
+      </div>
+      <figure class="grafico">
+        <figcaption>Área de manguezal na ilha (ha)</figcaption>
+        <div id="m-serie" class="serie" role="img"></div>
+      </figure>
+      <table class="tabela" id="m-municipios"></table>
+      <fieldset class="camadas">
+        <legend>Camada</legend>
+        <label><input type="radio" name="m-camada" value="manguezal_mudanca" checked> Mudança desde a primeira época</label>
+        <label><input type="radio" name="m-camada" value="inicio"> <span id="m-lbl-inicio">Primeira época</span></label>
+        <label><input type="radio" name="m-camada" value="fim"> <span id="m-lbl-fim">Época mais recente</span></label>
+      </fieldset>
+      <div class="legenda" id="m-legenda"></div>
+      <div class="info" id="info-m" aria-live="polite"><p class="dica">Clique num bairro para ver o manguezal dele.</p></div>
+      <details class="metodo">
+        <summary>Por que importa</summary>
+        <p>Manguezal é área de preservação permanente em toda a sua extensão (Lei 12.651/2012, art. 4º, VII). Ele protege a costa, abriga a pesca artesanal e estoca carbono. Perdas recentes são indício a apurar, não prova de ilegalidade: podem ter causa natural, erro de classificação ou autorização.</p>
+      </details>
+      <details class="metodo">
+        <summary>Como foi feito</summary>
+        <p id="m-metodo"></p>
+      </details>
+    </section>
+
+    <!-- CALOR -->
+    <section class="tema" data-tema="calor" hidden>
+      <div class="destaque">
+        <span class="numero" id="c-amplitude">—</span>
+        <span class="rotulo">de diferença entre os bairros mais quentes e os mais frescos (superfície)</span>
+      </div>
+      <fieldset class="camadas">
+        <legend>Camada</legend>
+        <label><input type="radio" name="c-camada" value="bairros" checked> Bairros: calor acima ou abaixo da média</label>
+        <label><input type="radio" name="c-camada" value="calor"> Temperatura de superfície (30 m)</label>
+        <label><input type="radio" name="c-camada" value="verde"> Vegetação (NDVI, 30 m)</label>
+      </fieldset>
+      <div class="legenda" id="c-legenda"></div>
+      <div class="info" id="info-c" aria-live="polite"><p class="dica">Clique num bairro para ver calor, verde e renda.</p></div>
+      <h2 class="subtitulo">Bairros mais quentes</h2>
+      <ol id="c-ranking" class="ranking"></ol>
+      <p class="achado" id="c-achado"></p>
+      <details class="metodo">
+        <summary>Como foi feito</summary>
+        <p id="c-metodo"></p>
+      </details>
+    </section>
+
+    <!-- CRESCIMENTO URBANO -->
+    <section class="tema" data-tema="urbano" hidden>
+      <div class="destaque">
+        <span class="numero" id="u-fator">—</span>
+        <span class="rotulo" id="u-rotulo">área construída na ilha</span>
+      </div>
+      <figure class="grafico">
+        <figcaption>Área construída na ilha (ha)</figcaption>
+        <div id="u-serie" class="serie" role="img"></div>
+      </figure>
+      <table class="tabela" id="u-municipios"></table>
+      <div class="legenda" id="u-legenda"></div>
+      <div class="info" id="info-u" aria-live="polite"><p class="dica">Clique num bairro para ver quanto ele cresceu.</p></div>
+      <h2 class="subtitulo">Bairros que mais cresceram</h2>
+      <ol id="u-ranking" class="ranking"></ol>
+      <p class="achado" id="u-achado"></p>
+      <details class="metodo">
+        <summary>Como foi feito</summary>
+        <p id="u-metodo"></p>
+      </details>
+    </section>
+
+    <!-- ORLA -->
+    <section class="tema" data-tema="orla" hidden>
+      <div class="destaque">
+        <span class="numero" id="o-km">—</span>
+        <span class="rotulo" id="o-rotulo">de orla em recuo</span>
+      </div>
+      <table class="tabela" id="o-municipios"></table>
+      <fieldset class="camadas">
+        <legend>Mostrar</legend>
+        <label><input type="checkbox" id="o-mangue"> Margens de manguezal e canais</label>
+        <label><input type="checkbox" id="o-linhas" checked> Linha de costa na primeira e na última época</label>
+      </fieldset>
+      <div class="legenda" id="o-legenda"></div>
+      <div class="info" id="info-o" aria-live="polite"><p class="dica">Clique num transecto ou num bairro para ver a taxa.</p></div>
+      <h2 class="subtitulo">Bairros com mais orla em recuo</h2>
+      <ol id="o-ranking" class="ranking"></ol>
+      <details class="metodo">
+        <summary>Como foi feito</summary>
+        <p id="o-metodo"></p>
+      </details>
+    </section>
+
+    <!-- BAÍAS -->
+    <section class="tema" data-tema="baias" hidden>
+      <div class="destaque">
+        <span class="numero" id="t-razao">—</span>
+        <span class="rotulo" id="t-rotulo">turbidez típica da água</span>
+      </div>
+      <fieldset class="camadas">
+        <legend>Camada</legend>
+        <label><input type="radio" name="t-camada" value="turbidez_seca" checked> Turbidez na estação seca (jul.–dez.)</label>
+        <label><input type="radio" name="t-camada" value="turbidez_chuvosa"> Turbidez na estação chuvosa (jan.–jun.)</label>
+        <label><input type="radio" name="t-camada" value="pluma"> Frequência de água muito turva</label>
+      </fieldset>
+      <div class="legenda" id="t-legenda"></div>
+      <label class="campo">
+        <span>Turbidez mês a mês</span>
+        <select id="t-zona"></select>
+      </label>
+      <figure class="grafico">
+        <figcaption id="t-cap">Mediana das imagens de cada mês (FNU)</figcaption>
+        <div id="t-serie" class="serie" role="img"></div>
+      </figure>
+      <p class="achado" id="t-achado"></p>
+      <details class="metodo">
+        <summary>Como foi feito</summary>
+        <p id="t-metodo"></p>
+      </details>
+    </section>
+
+    <footer class="fontes">
+      Imagens: Landsat 5/7/8/9 (USGS/NASA) e Sentinel-2 (ESA/Copernicus) via Microsoft Planetary Computer · Referência de manguezal: ESA WorldCover 2021 (CC BY 4.0) · Relevo: Copernicus DEM ·
+      Setores e Censo: IBGE 2022 · Bairros e mapa: © colaboradores do OpenStreetMap (ODbL). Bairros com limites aproximados.
+    </footer>
+  </aside>
+
+  <div id="mapa" role="region" aria-label="Mapa da Ilha de Upaon-Açu"></div>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
