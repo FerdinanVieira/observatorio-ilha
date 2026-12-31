@@ -110,3 +110,20 @@ html, body { overflow-x: hidden; }
 
 .campo select { font: inherit; font-weight: 400; padding: 7px 8px; border: 1px solid var(--linha); border-radius: 8px; background: #fff; }
 .serie .barra b.vazio { opacity: .4; }
+
+/* textos para o público geral */
+.resumo { margin: 0; font-size: .92rem; line-height: 1.5; }
+.explica { border: 1px solid var(--linha); border-radius: 8px; padding: 8px 12px; font-size: .86rem; line-height: 1.5; background: var(--verde-claro); }
+.explica summary { cursor: pointer; font-weight: 600; color: var(--verde); }
+.explica h3 { font-size: .86rem; margin: 10px 0 2px; }
+.explica p { margin: 0; }
+.botao-sobre { font: inherit; font-size: .82rem; border: 1px solid var(--linha); background: #fff; color: var(--verde); padding: 6px 12px; border-radius: 8px; cursor: pointer; margin-left: auto; }
+.botao-sobre:hover { background: var(--verde-claro); }
+#sobre { max-width: 560px; width: calc(100% - 32px); max-height: calc(100vh - 48px); border: 0; border-radius: 12px; padding: 22px 24px; box-shadow: 0 10px 40px rgba(0,0,0,.25); color: var(--tinta); line-height: 1.5; font-size: .92rem; }
+#sobre::backdrop { background: rgba(20,30,33,.45); }
+#sobre h2 { margin: 0 0 8px; font-size: 1.2rem; }
+#sobre h3 { margin: 14px 0 4px; font-size: .95rem; }
+#sobre p, #sobre ol { margin: 0; }
+#sobre ol { padding-left: 20px; }
+#sobre .nota { margin-top: 14px; font-size: .82rem; color: var(--suave); }
+#sobre .botao-ok { margin-top: 16px; font: inherit; font-weight: 600; border: 0; background: var(--verde); color: #fff; padding: 9px 20px; border-radius: 8px; cursor: pointer; }

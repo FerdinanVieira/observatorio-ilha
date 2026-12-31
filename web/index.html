@@ -18,6 +18,7 @@
       <p>São Luís · São José de Ribamar · Paço do Lumiar · Raposa — vistos por satélite</p>
     </div>
   </div>
+  <button type="button" class="botao-sobre" id="abrir-sobre">Sobre o site</button>
   <nav class="abas" role="tablist" aria-label="Temas">
     <button role="tab" data-tema="manguezal" aria-selected="true">Manguezais</button>
     <button role="tab" data-tema="calor" aria-selected="false">Calor e verde</button>
@@ -37,6 +38,16 @@
 
     <!-- MANGUEZAIS -->
     <section class="tema" data-tema="manguezal">
+      <p class="resumo">O manguezal é a mata que cresce na lama, onde a maré entra e sai. Este mapa compara imagens de satélite de 1986 até 2025 e mostra onde o mangue continua de pé, onde sumiu e onde voltou a crescer.</p>
+      <details class="explica">
+        <summary>Entenda o mapa</summary>
+        <h3>Como ler as cores</h3>
+        <p>Verde-escuro é mangue que existia em 1986 e continua lá. Vermelho é área que era mangue e deixou de ser. Verde-claro é onde o mangue apareceu ou voltou. As barras mostram quanto mangue a ilha tinha em cada época. Clique num bairro para ver os números dele.</p>
+        <h3>Por que isso importa</h3>
+        <p>O mangue segura a costa contra a força da maré, filtra a água e é o berçário do caranguejo, do camarão e de muitos peixes que sustentam a pesca artesanal na ilha. Também guarda muito carbono no solo. Por lei, todo manguezal é área de preservação permanente (Código Florestal, Lei 12.651/2012, art. 4º, VII).</p>
+        <h3>Cuidado ao interpretar</h3>
+        <p>Uma mancha vermelha não prova desmatamento ilegal. A perda pode ter causa natural, como a margem de um rio que mudou de lugar, pode ser erro do satélite ou pode ser obra autorizada. Serve como pista para conferir no local.</p>
+      </details>
       <div class="destaque">
         <span class="numero" id="m-perda">—</span>
         <span class="rotulo" id="m-perda-rotulo">hectares de manguezal perdidos</span>
@@ -55,26 +66,32 @@
       <div class="legenda" id="m-legenda"></div>
       <div class="info" id="info-m" aria-live="polite"><p class="dica">Clique num bairro para ver o manguezal dele.</p></div>
       <details class="metodo">
-        <summary>Por que importa</summary>
-        <p>Manguezal é área de preservação permanente em toda a sua extensão (Lei 12.651/2012, art. 4º, VII). Ele protege a costa, abriga a pesca artesanal e estoca carbono. Perdas recentes são indício a apurar, não prova de ilegalidade: podem ter causa natural, erro de classificação ou autorização.</p>
-      </details>
-      <details class="metodo">
-        <summary>Como foi feito</summary>
+        <summary>Como foi feito (detalhes técnicos)</summary>
         <p id="m-metodo"></p>
       </details>
     </section>
 
     <!-- CALOR -->
     <section class="tema" data-tema="calor" hidden>
+      <p class="resumo">O satélite mede a temperatura do chão, dos telhados e do asfalto por volta das 10h da manhã, na estação seca. Onde há mais árvores, a superfície esquenta menos. O mapa mostra quais bairros ficam mais quentes ou mais frescos que a média da ilha.</p>
+      <details class="explica">
+        <summary>Entenda o mapa</summary>
+        <h3>Como ler as cores</h3>
+        <p>Na camada de bairros, vermelho é bairro mais quente que a média da ilha, azul é mais fresco e branco fica perto da média. A camada de temperatura mostra cada quadrado de 30 por 30 metros, do azul (mais fresco) ao vermelho (mais quente). A de vegetação vai do bege, com pouca planta, ao verde-escuro, com muita.</p>
+        <h3>Por que isso importa</h3>
+        <p>Chão e telhado quentes aquecem o ar e o interior das casas. Isso aumenta a conta de luz com ventilador e ar-condicionado e pesa mais para idosos, crianças e quem trabalha na rua. Árvores, praças e quintais com plantas ajudam a baixar essa temperatura.</p>
+        <h3>Cuidado ao interpretar</h3>
+        <p>É a temperatura da superfície, não a do termômetro na sombra: o asfalto ao sol fica bem mais quente que o ar. Os números servem para comparar um bairro com outro, não para saber quantos graus faz na rua.</p>
+      </details>
       <div class="destaque">
         <span class="numero" id="c-amplitude">—</span>
-        <span class="rotulo">de diferença entre os bairros mais quentes e os mais frescos (superfície)</span>
+        <span class="rotulo">de diferença na temperatura do chão entre os bairros mais quentes e os mais frescos</span>
       </div>
       <fieldset class="camadas">
         <legend>Camada</legend>
         <label><input type="radio" name="c-camada" value="bairros" checked> Bairros: calor acima ou abaixo da média</label>
-        <label><input type="radio" name="c-camada" value="calor"> Temperatura de superfície (30 m)</label>
-        <label><input type="radio" name="c-camada" value="verde"> Vegetação (NDVI, 30 m)</label>
+        <label><input type="radio" name="c-camada" value="calor"> Temperatura do chão e dos telhados</label>
+        <label><input type="radio" name="c-camada" value="verde"> Vegetação (quanto mais verde, mais plantas)</label>
       </fieldset>
       <div class="legenda" id="c-legenda"></div>
       <div class="info" id="info-c" aria-live="polite"><p class="dica">Clique num bairro para ver calor, verde e renda.</p></div>
@@ -82,13 +99,23 @@
       <ol id="c-ranking" class="ranking"></ol>
       <p class="achado" id="c-achado"></p>
       <details class="metodo">
-        <summary>Como foi feito</summary>
+        <summary>Como foi feito (detalhes técnicos)</summary>
         <p id="c-metodo"></p>
       </details>
     </section>
 
     <!-- CRESCIMENTO URBANO -->
     <section class="tema" data-tema="urbano" hidden>
+      <p class="resumo">Mostra como a cidade se espalhou pela ilha desde 1986. Cada cor indica a época em que aquele pedaço de terra passou a ter casas, ruas, galpões ou asfalto.</p>
+      <details class="explica">
+        <summary>Entenda o mapa</summary>
+        <h3>Como ler as cores</h3>
+        <p>Cinza é o que já era cidade em 1986. Do amarelo-claro ao vinho estão as áreas que viraram cidade depois, das mais antigas às mais recentes; vinho é de 2022 a 2025. As barras mostram a área construída em cada época, e o quadro abaixo do ranking conta o que havia antes no lugar.</p>
+        <h3>Por que isso importa</h3>
+        <p>Quando a cidade cresce sobre mata, mangue ou dunas, perde-se sombra, a chuva escorre mais rápido e o risco de alagamento aumenta. Saber onde e quando a cidade cresceu ajuda a planejar ônibus, saneamento, escolas e postos de saúde para quem chegou.</p>
+        <h3>Cuidado ao interpretar</h3>
+        <p>O satélite enxerga quadrados de 30 por 30 metros. Terra limpa para obra, areia e pedreira podem aparecer como área construída, e casas escondidas sob árvores podem não aparecer.</p>
+      </details>
       <div class="destaque">
         <span class="numero" id="u-fator">—</span>
         <span class="rotulo" id="u-rotulo">área construída na ilha</span>
@@ -104,13 +131,23 @@
       <ol id="u-ranking" class="ranking"></ol>
       <p class="achado" id="u-achado"></p>
       <details class="metodo">
-        <summary>Como foi feito</summary>
+        <summary>Como foi feito (detalhes técnicos)</summary>
         <p id="u-metodo"></p>
       </details>
     </section>
 
     <!-- ORLA -->
     <section class="tema" data-tema="orla" hidden>
+      <p class="resumo">Compara a linha da costa de 1986 com a de 2025 para ver onde o mar avançou sobre a terra (a orla recuou) e onde a areia ou a lama se acumulou (a orla avançou). Como a maré aqui sobe e desce mais de 6 metros, cada época usa dezenas de imagens para achar a posição média da água.</p>
+      <details class="explica">
+        <summary>Entenda o mapa</summary>
+        <h3>Como ler as cores</h3>
+        <p>Os tracinhos coloridos na costa são os pontos medidos, um a cada 100 metros. Vermelho quer dizer que a costa recuou, ou seja, o mar ganhou terreno; azul quer dizer que ela avançou; cinza, que quase não mudou. Clique num tracinho para ver quantos metros por ano ele andou. A linha roxa tracejada é a costa de 1986 e a preta, a de 2025.</p>
+        <h3>Por que isso importa</h3>
+        <p>Onde a costa recua, casas, ruas, barracas de praia e muros ficam ameaçados e a faixa de areia pode estreitar. Onde ela avança, canais e portos podem ficar mais rasos. Conhecer esses trechos ajuda a decidir onde não construir e onde vale proteger a costa.</p>
+        <h3>Cuidado ao interpretar</h3>
+        <p>Mudanças menores que meio metro por ano contam como estáveis, porque o satélite não mede com mais precisão que isso. Aterros, muros e espigões também mudam a linha sem que seja erosão natural. As margens de manguezal ficam escondidas por padrão; marque a opção em "Mostrar" para vê-las.</p>
+      </details>
       <div class="destaque">
         <span class="numero" id="o-km">—</span>
         <span class="rotulo" id="o-rotulo">de orla em recuo</span>
@@ -122,17 +159,27 @@
         <label><input type="checkbox" id="o-linhas" checked> Linha de costa na primeira e na última época</label>
       </fieldset>
       <div class="legenda" id="o-legenda"></div>
-      <div class="info" id="info-o" aria-live="polite"><p class="dica">Clique num transecto ou num bairro para ver a taxa.</p></div>
+      <div class="info" id="info-o" aria-live="polite"><p class="dica">Clique num tracinho colorido da costa ou num bairro para ver quanto a orla andou.</p></div>
       <h2 class="subtitulo">Bairros com mais orla em recuo</h2>
       <ol id="o-ranking" class="ranking"></ol>
       <details class="metodo">
-        <summary>Como foi feito</summary>
+        <summary>Como foi feito (detalhes técnicos)</summary>
         <p id="o-metodo"></p>
       </details>
     </section>
 
     <!-- BAÍAS -->
     <section class="tema" data-tema="baias" hidden>
+      <p class="resumo">Mostra o quanto a água das baías em volta da ilha fica barrenta, com lama e areia misturadas. Usa imagens do satélite europeu Sentinel-2 de 2020 a 2025, separadas em estação chuvosa (janeiro a junho) e seca (julho a dezembro).</p>
+      <details class="explica">
+        <summary>Entenda o mapa</summary>
+        <h3>Como ler as cores</h3>
+        <p>Amarelo-claro é água mais limpa; laranja e vermelho, água barrenta; vinho, muito barrenta. A unidade é o FNU: a água tratada da torneira precisa ficar abaixo de 5, e acima de 100 a água já parece barro a olho nu. Os retângulos no mapa são quatro trechos escolhidos para comparar; as barras mostram como a água de cada um muda ao longo do ano.</p>
+        <h3>Por que isso importa</h3>
+        <p>Água barrenta deixa passar pouca luz, o que afeta algas, peixes e a pesca. A turbidez também ajuda a entender o efeito da dragagem do porto e do vento sobre as praias. Ela não mede esgoto: a água pode estar barrenta e limpa de esgoto, ou clara e contaminada. Para saber se uma praia está própria para banho, consulte os boletins de balneabilidade da Secretaria de Meio Ambiente do Maranhão (Sema).</p>
+        <h3>Cuidado ao interpretar</h3>
+        <p>São estimativas de satélite, boas para comparar lugares e meses. A maré e o vento mudam a água de um dia para o outro, e só as datas sem nuvem entram na conta.</p>
+      </details>
       <div class="destaque">
         <span class="numero" id="t-razao">—</span>
         <span class="rotulo" id="t-rotulo">turbidez típica da água</span>
@@ -141,7 +188,7 @@
         <legend>Camada</legend>
         <label><input type="radio" name="t-camada" value="turbidez_seca" checked> Turbidez na estação seca (jul.–dez.)</label>
         <label><input type="radio" name="t-camada" value="turbidez_chuvosa"> Turbidez na estação chuvosa (jan.–jun.)</label>
-        <label><input type="radio" name="t-camada" value="pluma"> Frequência de água muito turva</label>
+        <label><input type="radio" name="t-camada" value="pluma"> Com que frequência a água fica muito barrenta</label>
       </fieldset>
       <div class="legenda" id="t-legenda"></div>
       <label class="campo">
@@ -154,7 +201,7 @@
       </figure>
       <p class="achado" id="t-achado"></p>
       <details class="metodo">
-        <summary>Como foi feito</summary>
+        <summary>Como foi feito (detalhes técnicos)</summary>
         <p id="t-metodo"></p>
       </details>
     </section>
@@ -167,6 +214,25 @@
 
   <div id="mapa" role="region" aria-label="Mapa da Ilha de Upaon-Açu"></div>
 </main>
+
+<dialog id="sobre" aria-labelledby="sobre-titulo">
+  <form method="dialog">
+    <h2 id="sobre-titulo">Bem-vindo ao Observatório da Ilha</h2>
+    <p>Este site usa imagens de satélite públicas para mostrar como a Ilha de Upaon-Açu (São Luís, São José de Ribamar, Paço do Lumiar e Raposa) mudou nos últimos 40 anos: o manguezal, o calor nos bairros, o crescimento da cidade, a linha da costa e a água das baías.</p>
+    <h3>Como usar</h3>
+    <ol>
+      <li>Escolha um tema nas abas do alto.</li>
+      <li>Digite o nome do seu bairro na busca ou clique nele no mapa.</li>
+      <li>Leia os números no painel. Em cada tema, “Entenda o mapa” explica as cores e o que elas querem dizer.</li>
+    </ol>
+    <h3>De onde vêm os dados</h3>
+    <p>As imagens vêm dos satélites Landsat, da NASA e do Serviço Geológico dos Estados Unidos, que fotografam a Terra desde a década de 1980, e do Sentinel-2, da Agência Espacial Europeia. Todas são gratuitas e abertas. População e renda são do Censo 2022 do IBGE; o desenho dos bairros vem do OpenStreetMap.</p>
+    <h3>O que o satélite não vê</h3>
+    <p>Cada ponto da imagem cobre um quadrado de 30 por 30 metros, então detalhes pequenos somem. Nuvens atrapalham, e a ilha tem muitas no primeiro semestre. Os limites dos bairros são aproximados. Os números são estimativas para comparar lugares e épocas e não substituem vistoria, laudo ou medição no local.</p>
+    <p class="nota">Projeto independente, sem vínculo com órgão público. Os métodos e o código estão abertos no <a href="https://github.com/FerdinanVieira/observatorio-ilha" target="_blank" rel="noopener">GitHub</a>.</p>
+    <button value="ok" class="botao-ok">Começar</button>
+  </form>
+</dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

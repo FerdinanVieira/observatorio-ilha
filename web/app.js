@@ -267,7 +267,7 @@ function painelTurbidez() {
   if (!T) return;
   const ch = T.estacoes.chuvosa, se = T.estacoes.seca;
   $('t-razao').textContent = `${fmt(se.mediana_fnu)} FNU`;
-  $('t-rotulo').textContent = `turbidez típica da água nas baías na estação seca (${fmt(ch.mediana_fnu)} FNU na chuvosa); água transparente costuma ficar abaixo de 5 FNU`;
+  $('t-rotulo').textContent = `turbidez típica da água nas baías na estação seca (${fmt(ch.mediana_fnu)} FNU na chuvosa); água transparente fica abaixo de 5 FNU (FNU é a unidade de turbidez; quanto maior, mais barrenta)`;
   $('t-zona').innerHTML = Object.entries(T.zonas).map(([k, z]) => `<option value="${k}">${esc(z.nome)}</option>`).join('');
   $('t-zona').addEventListener('change', () => { serieTurbidez(); desenharZonas(); });
   serieTurbidez();
@@ -335,3 +335,14 @@ $('busca').addEventListener('change', (e) => irPara(e.target.value.trim()));
 iniciar().catch((err) => {
   $('info-m').innerHTML = `<p class="dica">Não foi possível carregar os dados (${esc(err.message)}).</p>`;
 });
+
+// Diálogo "Sobre": abre sozinho na primeira visita
+(() => {
+  const dlg = $('sobre');
+  $('abrir-sobre').addEventListener('click', () => dlg.showModal());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { try { localStorage.setItem('obs-sobre-visto', '1'); } catch (_) {} });
+  let visto = null;
+  try { visto = localStorage.getItem('obs-sobre-visto'); } catch (_) {}
+  if (!visto) dlg.showModal();
+})();
